@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>गृह kala | Ghar Kala — The Art of Space in Motion</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Noto Serif Devanagari & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+Devanagari:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            sand: '#F3ECE1',
+            sandDark: '#E2D6C5',
+            espresso: '#2C1E18',
+            muted: '#6E5D54',
+            terracotta: '#A83C26',
+            terracottaDark: '#872E1C',
+            ochre: '#C48B3F',
+            ochreLight: '#DFB16D',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            devanagari: ['"Noto Serif Devanagari"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-out forwards',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(12px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2C1E18;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle tactile paper texture */
+    .editorial-grain {
+      background-image: radial-gradient(rgba(44, 30, 24, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Blend logo seamlessly on warm ivory canvas */
+    .logo-blend {
+      mix-blend-mode: multiply;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E2D6C5;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A83C26;
+    }
+  </style>
+</head>
+<body class="editorial-grain antialiased selection:bg-terracotta/20 selection:text-espresso">
+
+  <!-- ==================== MINIMAL EDITORIAL HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sandDark/70 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+
+      <!-- Clean Wordmark Anchor (No Synthetic SVG) -->
+      <a href="#" class="group flex items-center gap-3">
+        <div class="flex flex-col">
+          <div class="flex items-baseline gap-1.5 leading-none">
+            <span class="font-devanagari text-xl sm:text-2xl font-semibold text-terracotta">गृह</span>
+            <span class="font-serif text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-terracotta">kala</span>
+            <span class="hidden sm:inline-block text-[11px] font-sans uppercase tracking-[0.22em] text-espresso font-semibold ml-2">GHAR KALA</span>
+          </div>
+          <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-muted mt-1 font-medium">
+            THE ART OF SPACE IN MOTION • VISUAL CONTENT STUDIO
+          </span>
+        </div>
+      </a>
+
+      <!-- Clean Anchor Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.16em] text-muted font-medium">
+        <a href="#work" class="hover:text-terracotta transition-colors py-2">Selected Work</a>
+        <a href="#services" class="hover:text-terracotta transition-colors py-2">Services</a>
+        <a href="#connect" class="hover:text-terracotta transition-colors py-2">Connect</a>
+      </nav>
+
+      <!-- Direct DM on Instagram Button + Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="https://www.instagram.com/_grahkala_/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-terracotta text-cream text-xs uppercase tracking-[0.16em] font-medium hover:bg-terracottaDark transition-colors duration-300 shadow-sm">
+          <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+          <span>DM @_grahkala_</span>
+        </a>
+
+        <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-sandDark text-espresso hover:bg-sand transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-cream border-b border-sandDark px-6 py-6 space-y-4">
+      <a href="#work" onclick="toggleMobileMenu()" class="block text-sm uppercase tracking-[0.16em] font-medium text-espresso py-1.5">Selected Work</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="block text-sm uppercase tracking-[0.16em] font-medium text-espresso py-1.5">Services</a>
+      <a href="#connect" onclick="toggleMobileMenu()" class="block text-sm uppercase tracking-[0.16em] font-medium text-espresso py-1.5">Connect</a>
+      <div class="pt-2">
+        <a href="https://www.instagram.com/_grahkala_/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-terracotta text-cream text-xs uppercase tracking-[0.18em] font-medium">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+          <span>DM @_grahkala_</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION WITH EXACT LOGO PRESERVATION ==================== -->
+  <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 px-5 sm:px-8 lg:px-12 overflow-hidden">
+    <div class="max-w-5xl mx-auto text-center space-y-8 animate-fade-in">
+
+      <!-- Prominent Centered Exact Brand Logo Container (max-width: 240px) -->
+      <div class="group relative mx-auto flex flex-col items-center justify-center" style="max-width: 240px;">
+        <div id="logoFrame" class="w-full flex flex-col items-center justify-center">
+          <!-- Loads local gharkala-logo.jpeg directly from your GitHub repository -->
+          <img
+            id="brandLogoImg"
+            src="gharkala-logo.jpeg"
+            alt="Ghar Kala Logo"
+            class="w-full max-w-[240px] h-auto object-contain logo-blend mx-auto transition-opacity duration-300"
+            onload="handleLogoLoaded()"
+            onerror="handleLogoMissing()"
+          />
+
+          <!-- Clean Typographic Brand Plaque shown only if image fails to load -->
+          <div id="logoPlaceholderCard" class="hidden w-full py-6 px-5 rounded-3xl bg-sand/80 border border-sandDark/90 text-center">
+            <div class="flex items-baseline justify-center gap-1.5">
+              <span class="font-devanagari text-4xl font-semibold text-terracotta">गृह</span>
+              <span class="font-serif text-4xl font-semibold text-terracotta">kala</span>
+            </div>
+            <p class="text-[10px] uppercase tracking-[0.26em] text-espresso font-semibold mt-1.5">
+              GHAR KALA STUDIO
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editorial Hook Headline -->
+      <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] leading-[1.08] font-normal text-espresso tracking-tight max-w-4xl mx-auto">
+        The art of space, <span class="italic text-terracotta">framed in motion.</span>
+      </h1>
+
+      <!-- Sub-headline -->
+      <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mx-auto font-light">
+        Art-directed Reels, visual storytelling, and high-retention content—shot, edited, and paced to elevate design-led brands and generate qualified leads.
+      </p>
+
+      <!-- Editorial Anchor CTAs (Zero Forms) -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+        <a href="#work" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-terracotta text-cream text-xs uppercase tracking-[0.18em] font-medium hover:bg-terracottaDark transition-all duration-300 shadow-sm">
+          <span>Explore Selected Reels</span>
+          <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+        </a>
+        <a href="https://www.instagram.com/_grahkala_/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-transparent border border-espresso/30 text-espresso text-xs uppercase tracking-[0.18em] font-medium hover:border-espresso hover:bg-sand transition-all duration-300">
+          <i data-lucide="instagram" class="w-4 h-4 text-terracotta"></i>
+          <span>View @_grahkala_</span>
+        </a>
+      </div>
+
+      <!-- Verified Proof Bar -->
+      <div class="pt-10 mt-10 border-t border-sandDark/80 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
+        <div class="p-5 rounded-2xl bg-sand/70 border border-sandDark/60 flex items-center gap-4">
+          <div class="w-11 h-11 rounded-full bg-terracotta/12 text-terracotta flex items-center justify-center shrink-0">
+            <i data-lucide="eye" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">1.2M+ Top Reel Views</p>
+            <p class="text-xs text-muted mt-0.5">High-retention organic storytelling</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-sand/70 border border-sandDark/60 flex items-center gap-4">
+          <div class="w-11 h-11 rounded-full bg-ochre/15 text-ochre flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">159K+ Transformation Views</p>
+            <p class="text-xs text-muted mt-0.5">Proven before-and-after reveal pacing</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-sand/70 border border-sandDark/60 flex items-center gap-4">
+          <div class="w-11 h-11 rounded-full bg-terracotta/12 text-terracotta flex items-center justify-center shrink-0">
+            <i data-lucide="film" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">End-to-End Production</p>
+            <p class="text-xs text-muted mt-0.5">Concept, batch shooting, editing &amp; direction</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SELECTED WORK / REAL HTML5 VIDEO SHOWCASE ==================== -->
+  <section id="work" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 bg-sand/65 border-y border-sandDark/70">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section Heading -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold block mb-2.5">Selected Work · Visual Lookbook</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-normal text-espresso leading-tight">
+            Stories paced for <span class="italic">attention</span> &amp; taste.
+          </h2>
+        </div>
+      </div>
+
+      <!-- 4-Column Responsive Vertical Reels Showcase Grid (9:16 Aspect Ratio) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+
+        <!-- REEL 01: Dining Area -->
+        <article class="group bg-cream rounded-3xl p-4 border border-sandDark hover:border-terracotta/70 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between">
+          <div>
+            <!-- 9:16 Video Frame -->
+            <div class="relative aspect-[9/16] rounded-2xl overflow-hidden bg-espresso mb-4 shadow-inner">
+              <!-- Real HTML5 Video Player -->
+              <video
+                id="video-el-0"
+                src="folding-table.mp4"
+                class="w-full h-full object-cover"
+                playsinline
+                muted
+                loop
+                autoplay
+                controls
+                preload="metadata"
+              ></video>
+
+              <!-- Top Metrics Badge -->
+              <div class="absolute top-3 left-3 z-20 pointer-events-none">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-espresso/90 text-cream text-[11px] font-semibold tracking-wide backdrop-blur-sm shadow">
+                  <i data-lucide="eye" class="w-3.5 h-3.5 text-ochreLight"></i>
+                  1.2M+ VIEWS
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Metadata -->
+            <div class="px-1">
+              <span class="text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold block mb-1">Editorial Storytelling • 1.2M+ Views</span>
+              <h3 class="font-serif text-2xl text-espresso leading-snug">
+                Dining Area
+              </h3>
+              <p class="text-xs text-muted leading-relaxed mt-1.5">
+                Warm, ambient visual framing and intentional pacing designed to stop the scroll—driving over 1.2M+ organic views, high saves, and qualified client inquiries.
+              </p>
+            </div>
+          </div>
+
+          <button onclick="openTheaterModal(0)" class="mt-4 pt-3 border-t border-sandDark/60 flex items-center justify-between text-xs font-medium text-espresso hover:text-terracotta transition-colors px-1 w-full">
+            <span>Expand Reel</span>
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-terracotta"></i>
+          </button>
+        </article>
+
+        <!-- REEL 02: Kitchen Transformation -->
+        <article class="group bg-cream rounded-3xl p-4 border border-sandDark hover:border-terracotta/70 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between">
+          <div>
+            <!-- 9:16 Video Frame -->
+            <div class="relative aspect-[9/16] rounded-2xl overflow-hidden bg-espresso mb-4 shadow-inner">
+              <!-- Real HTML5 Video Player -->
+              <video
+                id="video-el-1"
+                src="kitchen-transformation.mp4"
+                class="w-full h-full object-cover"
+                playsinline
+                muted
+                loop
+                autoplay
+                controls
+                preload="metadata"
+              ></video>
+
+              <!-- Top Metrics Badge -->
+              <div class="absolute top-3 left-3 z-20 pointer-events-none">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream/95 text-espresso text-[11px] font-semibold tracking-wide backdrop-blur-sm shadow">
+                  <i data-lucide="eye" class="w-3.5 h-3.5 text-terracotta"></i>
+                  159K+ VIEWS
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Metadata -->
+            <div class="px-1">
+              <span class="text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold block mb-1">Before &amp; After • 159K+ Views</span>
+              <h3 class="font-serif text-2xl text-espresso leading-snug">
+                Kitchen Transformation
+              </h3>
+              <p class="text-xs text-muted leading-relaxed mt-1.5">
+                Seamless doorway match-cut revealing a bright, sunlit modular kitchen makeover—crafted to capture attention in the first two seconds and generate 159K+ organic views.
+              </p>
+            </div>
+          </div>
+
+          <button onclick="openTheaterModal(1)" class="mt-4 pt-3 border-t border-sandDark/60 flex items-center justify-between text-xs font-medium text-espresso hover:text-terracotta transition-colors px-1 w-full">
+            <span>Expand Reel</span>
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-terracotta"></i>
+          </button>
+        </article>
+
+        <!-- REEL 03: Bedroom Makeover -->
+        <article class="group bg-cream rounded-3xl p-4 border border-sandDark hover:border-terracotta/70 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between">
+          <div>
+            <!-- 9:16 Video Frame -->
+            <div class="relative aspect-[9/16] rounded-2xl overflow-hidden bg-espresso mb-4 shadow-inner">
+              <!-- Real HTML5 Video Player -->
+              <video
+                id="video-el-2"
+                src="bedroom-makeover.mp4"
+                class="w-full h-full object-cover"
+                playsinline
+                muted
+                loop
+                autoplay
+                controls
+                preload="metadata"
+              ></video>
+
+              <!-- Top Metrics Badge -->
+              <div class="absolute top-3 left-3 z-20 pointer-events-none">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-terracotta text-cream text-[11px] font-semibold tracking-wide backdrop-blur-sm shadow">
+                  <i data-lucide="flame" class="w-3.5 h-3.5 text-ochreLight"></i>
+                  VIRAL ENGAGEMENT
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Metadata -->
+            <div class="px-1">
+              <span class="text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold block mb-1">From Meh to Magic</span>
+              <h3 class="font-serif text-2xl text-espresso leading-snug">
+                Bedroom Makeover
+              </h3>
+              <p class="text-xs text-muted leading-relaxed mt-1.5">
+                Beat-synced whip-pan transition revealing a backlit botanical arch mural, velvet headboard, and sculptural golden bird pendant.
+              </p>
+            </div>
+          </div>
+
+          <button onclick="openTheaterModal(2)" class="mt-4 pt-3 border-t border-sandDark/60 flex items-center justify-between text-xs font-medium text-espresso hover:text-terracotta transition-colors px-1 w-full">
+            <span>Expand Reel</span>
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-terracotta"></i>
+          </button>
+        </article>
+
+        <!-- REEL 04: Living Room Walkthrough -->
+        <article class="group bg-cream rounded-3xl p-4 border border-sandDark hover:border-terracotta/70 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between">
+          <div>
+            <!-- 9:16 Video Frame -->
+            <div class="relative aspect-[9/16] rounded-2xl overflow-hidden bg-espresso mb-4 shadow-inner">
+              <!-- Real HTML5 Video Player -->
+              <video
+                id="video-el-3"
+                src="living-room-walkthrough.mp4"
+                class="w-full h-full object-cover"
+                playsinline
+                muted
+                loop
+                autoplay
+                controls
+                preload="metadata"
+              ></video>
+
+              <!-- Top Metrics Badge -->
+              <div class="absolute top-3 left-3 z-20 pointer-events-none">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-espresso/90 text-cream text-[11px] font-semibold tracking-wide backdrop-blur-sm shadow">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-ochreLight"></i>
+                  HIGH RETENTION
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Metadata -->
+            <div class="px-1">
+              <span class="text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold block mb-1">Detail &amp; Aesthetic Pacing</span>
+              <h3 class="font-serif text-2xl text-espresso leading-snug">
+                Living Room Walkthrough
+              </h3>
+              <p class="text-xs text-muted leading-relaxed mt-1.5">
+                Unhurried editorial camera glides across fluted wall panels, brass sconce lighting, and curated decor details.
+              </p>
+            </div>
+          </div>
+
+          <button onclick="openTheaterModal(3)" class="mt-4 pt-3 border-t border-sandDark/60 flex items-center justify-between text-xs font-medium text-espresso hover:text-terracotta transition-colors px-1 w-full">
+            <span>Expand Reel</span>
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-terracotta"></i>
+          </button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== END-TO-END SERVICES (NO PRICING / NO FORMS) ==================== -->
+  <section id="services" class="mt-20 sm:mt-28 py-20 sm:py-28 px-5 sm:px-8 lg:px-12 bg-espresso text-cream rounded-[2rem] sm:rounded-[3rem] mx-2 sm:mx-6 lg:mx-10">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 pb-8 border-b border-white/15">
+        <div>
+          <span class="text-xs uppercase tracking-[0.22em] text-ochreLight font-semibold block mb-2.5">End-to-End Services</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-normal leading-tight">
+            From raw concept to <span class="italic text-ochreLight">published reel.</span>
+          </h2>
+        </div>
+        <p class="text-sm text-sand/80 max-w-md leading-relaxed">
+          A complete production partner handling ideation, on-site filming, rhythmic editing, and visual strategy—so your brand stays effortlessly consistent.
+        </p>
+      </div>
+
+      <!-- 4 Clean Service Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+        <!-- 01 -->
+        <div class="p-8 rounded-3xl bg-white/[0.04] border border-white/10 hover:border-ochre/50 transition-colors">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-serif italic text-2xl text-ochreLight">01 / Batch Content Creation</span>
+            <i data-lucide="layers" class="w-5 h-5 text-ochreLight"></i>
+          </div>
+          <p class="text-sm text-sand/85 leading-relaxed">
+            A full month of cohesive short-form content captured in a single dedicated production session—giving your brand a steady pipeline of ready-to-post Reels and story assets.
+          </p>
+        </div>
+
+        <!-- 02 -->
+        <div class="p-8 rounded-3xl bg-white/[0.04] border border-white/10 hover:border-ochre/50 transition-colors">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-serif italic text-2xl text-ochreLight">02 / Creative Direction &amp; Shooting</span>
+            <i data-lucide="video" class="w-5 h-5 text-ochreLight"></i>
+          </div>
+          <p class="text-sm text-sand/85 leading-relaxed">
+            Cinematic framing, natural lighting, architectural angles, and intentional movement—styled and shot on-site to highlight craftsmanship and spatial warmth.
+          </p>
+        </div>
+
+        <!-- 03 -->
+        <div class="p-8 rounded-3xl bg-white/[0.04] border border-white/10 hover:border-ochre/50 transition-colors">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-serif italic text-2xl text-ochreLight">03 / High-Retention Editing &amp; Post-Production</span>
+            <i data-lucide="scissors" class="w-5 h-5 text-ochreLight"></i>
+          </div>
+          <p class="text-sm text-sand/85 leading-relaxed">
+            Rhythmic cuts, color grading, sound design, and scroll-stopping hooks—engineered to maximize watch time, saves, and organic reach.
+          </p>
+        </div>
+
+        <!-- 04 -->
+        <div class="p-8 rounded-3xl bg-white/[0.04] border border-white/10 hover:border-ochre/50 transition-colors">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-serif italic text-2xl text-ochreLight">04 / Content Strategy &amp; Visual Audits</span>
+            <i data-lucide="compass" class="w-5 h-5 text-ochreLight"></i>
+          </div>
+          <p class="text-sm text-sand/85 leading-relaxed">
+            Aesthetic direction, pacing roadmaps, and conversion-focused storytelling built to turn passive profile visitors into qualified client inquiries.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MINIMAL EDITORIAL FOOTER (DIRECT ONE-TAP LINKS ONLY) ==================== -->
+  <footer id="connect" class="pt-20 pb-14 px-5 sm:px-8 lg:px-12">
+    <div class="max-w-4xl mx-auto text-center space-y-6">
+      <span class="text-xs uppercase tracking-[0.24em] text-terracotta font-semibold">Collaborations &amp; Inquiries</span>
+      <h2 class="font-serif text-4xl sm:text-6xl font-normal text-espresso leading-tight">
+        Let’s create something <span class="italic text-terracotta">timeless.</span>
+      </h2>
+      <p class="text-sm sm:text-base text-muted max-w-lg mx-auto leading-relaxed">
+        Reach out directly on Instagram or via email to discuss batch shoots, creative direction, or custom Reels production.
+      </p>
+
+      <!-- Direct One-Tap Links -->
+      <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://www.instagram.com/_grahkala_/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-terracotta text-cream text-xs uppercase tracking-[0.18em] font-medium hover:bg-terracottaDark transition-colors shadow-sm">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+          <span>Instagram · @_grahkala_</span>
+        </a>
+
+        <a href="mailto:grahkala6@gmail.com" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-sand border border-sandDark text-espresso text-xs uppercase tracking-[0.18em] font-medium hover:border-espresso transition-colors">
+          <i data-lucide="mail" class="w-4 h-4 text-terracotta"></i>
+          <span>grahkala6@gmail.com</span>
+        </a>
+      </div>
+
+      <!-- Bottom Wordmark & Copyright -->
+      <div class="pt-14 mt-14 border-t border-sandDark/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+        <div class="flex items-baseline gap-1.5">
+          <span class="font-devanagari text-xl font-semibold text-terracotta">गृह</span>
+          <span class="font-serif text-xl font-semibold text-terracotta">kala</span>
+          <span class="uppercase tracking-[0.2em] text-[10px] text-espresso font-medium ml-1.5">Ghar Kala Studio</span>
+        </div>
+        <p>The Art of Space in Motion · Visual Content Studio</p>
+        <p>&copy; 2026 Ghar Kala</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FULLSCREEN THEATER LIGHTBOX MODAL (NO FORMS) ==================== -->
+  <div id="theaterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-espresso/85 backdrop-blur-md">
+    <div class="bg-cream border border-sandDark rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-8 shadow-2xl relative animate-fade-in">
+      <button onclick="closeTheaterModal()" aria-label="Close lightbox" class="absolute top-5 right-5 z-30 w-10 h-10 rounded-full bg-sand hover:bg-terracotta hover:text-cream flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="theaterModalContent">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // ==================== EXACT LOGO PRESERVATION HANDLERS ====================
+    function handleLogoLoaded() {
+      const img = document.getElementById('brandLogoImg');
+      const placeholder = document.getElementById('logoPlaceholderCard');
+      if (img) img.classList.remove('hidden');
+      if (placeholder) placeholder.classList.add('hidden');
+    }
+
+    function handleLogoMissing() {
+      const img = document.getElementById('brandLogoImg');
+      const placeholder = document.getElementById('logoPlaceholderCard');
+      if (img) img.classList.add('hidden');
+      if (placeholder) placeholder.classList.remove('hidden');
+    }
+
+    function triggerLogoPicker() {
+      const picker = document.createElement('input');
+      picker.type = 'file';
+      picker.accept = 'image/*';
+      picker.onchange = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const logoUrl = URL.createObjectURL(file);
+        const img = document.getElementById('brandLogoImg');
+        const btn = document.getElementById('selectLogoBtn');
+        if (img) {
+          img.src = logoUrl;
+          handleLogoLoaded();
+        }
+        if (btn) btn.classList.add('hidden');
+      };
+      picker.click();
+    }
+
+    // ==================== PORTFOLIO REELS METADATA & REAL VIDEO PLAYBACK ====================
+    const reelsData = [
+      {
+        badge: "1.2M+ VIEWS",
+        subtitle: "Editorial Storytelling & Organic Reach",
+        title: "Dining Area",
+        filename: "dining-area.mp4",
+        summary: "An atmospheric visual showcase of a warm, sunlit dining space framed inside a backlit fluted arch—crafted with intentional pacing and aesthetic hooks that drove 1.2M+ organic views, massive audience saves, and inbound design inquiries.",
+        lighting: "Warm 3000K recessed LED arch halo paired with soft daylight fill to accentuate natural textures, marble veining, and inviting evening ambiance.",
+        pacing: "1.5-second visual curiosity hook followed by fluid reveal pacing and clean editorial framing engineered for maximum watch time and shares.",
+        sound: "Upbeat rhythmic percussion synced seamlessly with subtle ambient room foley for high viewer retention."
+      },
+      {
+        badge: "159K+ VIEWS",
+        subtitle: "Before & After Visual Pacing",
+        title: "Kitchen Transformation",
+        filename: "kitchen-transformation.mp4",
+        summary: "A high-contrast renovation narrative taking viewers from raw site work to a bright, sunlit modular kitchen framed by black-rimmed fluted glass sliding doors—generating 159K+ organic views.",
+        lighting: "Balanced natural window daylight against crisp under-cabinet task lighting to highlight clean architectural lines and glossy finishes.",
+        pacing: "Physical doorway slide match-cut bridging 'Before' to 'After' within the opening seconds, followed by crisp visual feature callouts.",
+        sound: "Smooth electronic beat drop timed precisely to the sliding fluted glass partition opening."
+      },
+      {
+        badge: "VIRAL ENGAGEMENT",
+        subtitle: "From Meh to Magic",
+        title: "Bedroom Makeover",
+        filename: "bedroom-makeover.mp4",
+        summary: "An editorial room transformation turning bare plaster walls into a serene blush-and-terracotta sanctuary anchored by a backlit tropical arch mural and brass bird pendant.",
+        lighting: "Soft diffused daylight balanced against a recessed warm perimeter cove glow that highlights wall mural textures.",
+        pacing: "Whip-pan camera transition at the 3.5-second mark synced directly to the vocal hook, followed by slow detail pans.",
+        sound: "High-energy vocal hook transitioning into a lush, atmospheric beat."
+      },
+      {
+        badge: "HIGH RETENTION",
+        subtitle: "Detail & Aesthetic Pacing",
+        title: "Living Room Walkthrough",
+        filename: "living-room-walkthrough.mp4",
+        summary: "A multi-angle spatial tour celebrating quiet architectural craftsmanship—from fluted wall panels and botanical murals to sculptural brass lighting.",
+        lighting: "Layered warm ambient cove strips paired with directional brass wall sconces for rich tonal depth.",
+        pacing: "Unhurried glide movements alternating between wide architectural frames and macro object studies.",
+        sound: "Warm acoustic rhythm paced to match slow, deliberate camera glides."
+      }
+    ];
+
+    const loadedReelUrls = [null, null, null, null];
+    const videoReadyFlags = [false, false, false, false];
+
+    function handleVideoLoaded(index) {
+      videoReadyFlags[index] = true;
+      const overlay = document.getElementById(`video-loader-overlay-${index}`);
+      if (overlay) {
+        overlay.classList.add('hidden');
+      }
+      if (videoReadyFlags.every(Boolean)) {
+        const batchBar = document.getElementById('batchLoaderBar');
+        if (batchBar) batchBar.classList.add('hidden');
+      }
+    }
+
+    function handleVideoMissing(index) {
+      if (loadedReelUrls[index]) return;
+      videoReadyFlags[index] = false;
+      const overlay = document.getElementById(`video-loader-overlay-${index}`);
+      if (overlay) {
+        overlay.classList.remove('hidden');
+      }
+    }
+
+    function assignFileToReel(index, file) {
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      loadedReelUrls[index] = url;
+      const videoEl = document.getElementById(`video-el-${index}`);
+      if (videoEl) {
+        videoEl.src = url;
+        videoEl.load();
+        handleVideoLoaded(index);
+        videoEl.play().catch(() => {});
+      }
+    }
+
+    function triggerSingleVideoPicker(index) {
+      const picker = document.createElement('input');
+      picker.type = 'file';
+      picker.accept = 'video/*';
+      picker.onchange = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) assignFileToReel(index, file);
+      };
+      picker.click();
+    }
+
+    function triggerBatchVideoPicker() {
+      const picker = document.createElement('input');
+      picker.type = 'file';
+      picker.accept = 'video/*';
+      picker.multiple = true;
+      picker.onchange = (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+
+        const usedFileIndices = new Set();
+        const keywords = [
+          ['dining', 'fold', 'table', '1.2'],
+          ['kitchen', 'transform', '159'],
+          ['bedroom', 'magic', 'meh'],
+          ['living', 'walkthrough', 'clock']
+        ];
+
+        keywords.forEach((kwList, slotIdx) => {
+          const matchIdx = files.findIndex((f, fIdx) => {
+            if (usedFileIndices.has(fIdx)) return false;
+            const lower = f.name.toLowerCase();
+            return kwList.some(k => lower.includes(k));
+          });
+          if (matchIdx !== -1) {
+            usedFileIndices.add(matchIdx);
+            assignFileToReel(slotIdx, files[matchIdx]);
+          }
+        });
+
+        let nextFileIdx = 0;
+        for (let slotIdx = 0; slotIdx < 4; slotIdx++) {
+          if (loadedReelUrls[slotIdx]) continue;
+          while (nextFileIdx < files.length && usedFileIndices.has(nextFileIdx)) {
+            nextFileIdx++;
+          }
+          if (nextFileIdx < files.length) {
+            usedFileIndices.add(nextFileIdx);
+            assignFileToReel(slotIdx, files[nextFileIdx]);
+            nextFileIdx++;
+          }
+        }
+      };
+      picker.click();
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    // ==================== FULLSCREEN THEATER LIGHTBOX MODAL (WITH SOUND) ====================
+    function openTheaterModal(index) {
+      // Pause inline card videos so audio doesn't overlap
+      [0, 1, 2, 3].forEach(i => {
+        const v = document.getElementById(`video-el-${i}`);
+        if (v && !v.paused) v.pause();
+      });
+
+      const reel = reelsData[index];
+      const modal = document.getElementById('theaterModal');
+      const content = document.getElementById('theaterModalContent');
+
+      const cardVideo = document.getElementById(`video-el-${index}`);
+      const activeSrc = loadedReelUrls[index] || (cardVideo ? cardVideo.src : null);
+
+      const playerHtml = `<video src="${activeSrc}" class="w-full h-full object-cover rounded-2xl" controls autoplay loop playsinline></video>`;
+
+      content.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+          <!-- Left 9:16 Theater Video Player (Unmuted by default) -->
+          <div class="md:col-span-5 aspect-[9/16] max-h-[72vh] mx-auto w-full rounded-2xl overflow-hidden bg-espresso shadow-lg">
+            ${playerHtml}
+          </div>
+
+          <!-- Right Editorial Story & Production Notes -->
+          <div class="md:col-span-7 space-y-5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-terracotta/12 text-terracotta text-[11px] uppercase tracking-widest font-semibold mb-2.5">
+                ${reel.badge} · ${reel.subtitle}
+              </span>
+              <h3 class="font-serif text-3xl sm:text-4xl text-espresso leading-tight">${reel.title}</h3>
+            </div>
+
+            <p class="text-sm text-espresso/85 leading-relaxed">
+              ${reel.summary}
+            </p>
+
+            <div class="space-y-3 pt-2">
+              <div class="p-4 rounded-2xl bg-sand/75 border border-sandDark">
+                <p class="text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold mb-1">Hook &amp; Pacing</p>
+                <p class="text-xs text-espresso leading-relaxed">${reel.pacing}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-sand/75 border border-sandDark">
+                <p class="text-[10px] uppercase tracking-[0.18em] text-ochre font-semibold mb-1">Lighting &amp; Atmosphere</p>
+                <p class="text-xs text-espresso leading-relaxed">${reel.lighting}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-sand/75 border border-sandDark">
+                <p class="text-[10px] uppercase tracking-[0.18em] text-espresso font-semibold mb-1">Sound Design</p>
+                <p class="text-xs text-espresso leading-relaxed">${reel.sound}</p>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a href="https://www.instagram.com/_grahkala_/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-terracotta text-cream text-xs uppercase tracking-[0.16em] font-medium hover:bg-terracottaDark transition-colors">
+                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                <span>DM @_grahkala_</span>
+              </a>
+              <button onclick="closeTheaterModal()" class="px-5 py-3 rounded-full border border-sandDark text-espresso text-xs uppercase tracking-[0.16em] font-medium hover:bg-sand transition-colors">
+                Back to Lookbook
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeTheaterModal() {
+      const modal = document.getElementById('theaterModal');
+      const modalVideo = modal.querySelector('video');
+      if (modalVideo) modalVideo.pause();
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close lightbox when clicking backdrop
+    window.addEventListener('click', (e) => {
+      const tModal = document.getElementById('theaterModal');
+      if (e.target === tModal) closeTheaterModal();
+    });
+  </script>
+</body>
+</html>
